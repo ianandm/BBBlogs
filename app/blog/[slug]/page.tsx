@@ -78,15 +78,15 @@ export default async function PublicBlogPage({
   }
 
   return (
-    <main className="min-h-screen bg-[var(--color-bg)] py-8">
+    <main className="min-h-screen bg-[var(--leaf)] py-8">
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="text-sm text-[var(--color-primary)] hover:underline">
+        <Link href="/" className="text-sm underline">
           &larr; Back to all articles
         </Link>
         <header className="mt-8 mb-8">
-          {blog.category && <p className="text-sm uppercase tracking-wider text-[var(--color-accent)] mb-3">{blog.category.name}</p>}
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">{blog.title}</h1>
-          {blog.subtitle && <p className="text-xl text-[var(--color-text-secondary)]">{blog.subtitle}</p>}
+          {blog.category && <p className="text-sm uppercase tracking-wider text-[var(--peacock)] mb-3">{blog.category.name}</p>}
+          <h1 className="text-4xl md:text-5xl mb-4">{blog.title}</h1>
+          {blog.subtitle && <p className="text-xl text-[var(--ink-soft)]">{blog.subtitle}</p>}
           <div className="meta mt-5">
             {blog.author.name && <span>{blog.author.name}</span>}
             {blog.publishedAt && <><span className="meta-divider" /><span>{formatDate(blog.publishedAt)}</span></>}
@@ -94,9 +94,9 @@ export default async function PublicBlogPage({
           </div>
         </header>
         {blog.featuredImage && (
-          <img src={blog.featuredImage.url} alt={blog.featuredImage.alt || blog.title} className="w-full max-h-[28rem] object-cover rounded-lg mb-8" />
+          <img src={blog.featuredImage.url} alt={blog.featuredImage.alt || blog.title} className="w-full max-h-[28rem] object-cover border border-[var(--rule)] mb-8" />
         )}
-        <div className="rich-content prose prose-lg max-w-none bg-white rounded-lg p-6 md:p-10" dangerouslySetInnerHTML={{ __html: blog.content }} />
+        <div className="rich-content prose prose-lg max-w-none border-t border-[var(--rule)] pt-6" dangerouslySetInnerHTML={{ __html: blog.content }} />
       </article>
     </main>
   )

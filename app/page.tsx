@@ -65,155 +65,137 @@ export default async function Home() {
   const latestBlogs = blogs.slice(1)
 
   return (
-    <div className="min-h-screen bg-[var(--color-bg)]">
-      <div className="bg-[var(--color-primary)] px-4 py-2 text-sm font-medium text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-end gap-3">
-          <Link href="/about" className="shrink-0 underline-offset-4 hover:underline" style={{ color: '#fff' }}>
+    <div className="min-h-screen bg-[var(--leaf)]">
+      <header className="mx-auto max-w-7xl px-5 py-6 border-b border-[var(--rule)] sm:px-8">
+        <div className="flex items-center justify-between gap-4">
+          <Link href="/" className="site-brand text-4xl font-bold leading-none sm:text-5xl">
+            Bluish Boy
+          </Link>
+          <Link href="/about" className="text-sm font-semibold underline sm:text-base">
             About us
           </Link>
         </div>
-      </div>
+      </header>
+
       <main>
-        {/* Hero Banner */}
-        <section className="bg-white">
+        <section className="relative w-full">
           <img
-            src="/BBVrindavanNew.png"
+            src="/vrin.jpg"
             alt="Vrindavan riverside temples at sunset"
-            className="block h-auto max-h-[38rem] w-full object-cover"
+            className="block h-[22rem] w-full object-cover sm:h-[28rem] md:h-[38rem]"
           />
-          <div className="border-t border-[#49A4BB]" />
+          <div className="absolute inset-x-0 bottom-0 flex justify-center px-5 pb-5 sm:px-8 sm:pb-8">
+            <div className="w-full max-w-2xl bg-[var(--leaf)]/95 px-5 py-5 text-center sm:px-8">
+              <h1 className="mb-2 max-w-none text-3xl sm:text-4xl md:text-5xl">
+                Your Journey Back to Krishna Begins Here
+              </h1>
+              <p className="mb-0 text-base sm:text-lg leading-[1.6] text-[var(--ink-soft)]">
+                Bhakti Yoga, Bhagavad Gita and Vedic wisdom, explained simply for every seeker.
+              </p>
+            </div>
+          </div>
+          <div className="border-t border-[var(--rule)]" />
         </section>
 
-        <section className="bg-white px-4 py-10 text-center sm:py-12">
-          <h1 className="mx-auto mb-3 max-w-4xl text-3xl font-bold leading-tight md:text-5xl">
-            Your Journey Back to Krishna Begins Here
-          </h1>
-          <p className="mx-auto mb-0 max-w-3xl text-lg text-[var(--color-text-secondary)]">
-            Bhakti Yoga, Bhagavad Gita and Vedic wisdom, explained simply for every seeker.
-          </p>
-        </section>
-
-        <section className="border-b border-[var(--color-border)] bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+        <section className="border-y border-[var(--rule)]">
+          <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-8 sm:px-8 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-2xl font-bold mb-2">Find your next step</h2>
-              <p className="text-[var(--color-text-secondary)] mb-0">
+              <h2 className="mb-2">Find your next step</h2>
+              <p className="mb-0 max-w-[46ch] text-[var(--ink-soft)]">
                 Explore guided reading paths through Vedic and Bhakti literature.
               </p>
             </div>
             <Link href="/reading-paths" className="btn btn-primary w-full sm:w-auto shrink-0">
-              Explore Reading Paths <span aria-hidden="true">→</span>
+              Explore reading paths <span aria-hidden="true">→</span>
             </Link>
           </div>
         </section>
 
-        {/* Featured Article */}
         {featuredBlog && (
-          <section id="featured" className="py-12 md:py-16 bg-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <h2 className="text-3xl font-bold mb-8">Featured</h2>
-              <article className="card mx-0 max-w-[800px] overflow-hidden hover:shadow-lg transition">
-                <div className="grid grid-cols-1 gap-6">
-                  <div className="order-1 p-6 flex flex-col justify-between text-left">
-                    {featuredBlog.category && (
-                      <Link
-                        href={`/category/${featuredBlog.category.slug}`}
-                        className="inline-block w-fit text-sm font-semibold text-[var(--color-accent)] uppercase tracking-wider mb-3 hover:text-[var(--color-accent-light)]"
-                      >
-                        {featuredBlog.category.name}
-                      </Link>
-                    )}
-                    <Link href={`/blog/${featuredBlog.slug}`}>
-                      <h3 className="text-3xl font-bold mb-3">{featuredBlog.title}</h3>
-                      <p className="text-lg text-[var(--color-text-secondary)] mb-4">
-                        {featuredBlog.subtitle || featuredBlog.excerpt}
-                      </p>
+          <section id="featured" className="py-12 md:py-16">
+            <div className="mx-auto max-w-7xl px-5 sm:px-8">
+              <h2 className="mb-8">Featured</h2>
+              <article className="grid gap-8 border-t border-[var(--rule)] pt-6 lg:grid-cols-2">
+                <div className="flex flex-col justify-between">
+                  {featuredBlog.category && (
+                    <Link
+                      href={`/category/${featuredBlog.category.slug}`}
+                      className="mb-3 w-fit text-sm font-semibold uppercase tracking-[0.08em]"
+                    >
+                      {featuredBlog.category.name}
                     </Link>
-                    <div className="meta">
-                      {featuredBlog.author?.name && (
-                        <span>{featuredBlog.author.name}</span>
-                      )}
-                      {featuredBlog.author?.name && (
-                        <span className="meta-divider"></span>
-                      )}
-                      <span>{formatDate(featuredBlog.publishedAt)}</span>
-                      {featuredBlog.readingTime && (
-                        <>
-                          <span className="meta-divider"></span>
-                          <span>{featuredBlog.readingTime} min read</span>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                  <Link href={`/blog/${featuredBlog.slug}`} className="order-2 block">
-                    {featuredBlog.featuredImage && (
-                      <div className="relative h-64 md:h-96 overflow-hidden rounded-lg">
-                        <img
-                          src={featuredBlog.featuredImage.url}
-                          alt={featuredBlog.featuredImage.alt || featuredBlog.title}
-                          className="w-full h-full object-cover hover:scale-105 transition duration-300"
-                        />
-                      </div>
-                    )}
+                  )}
+                  <Link href={`/blog/${featuredBlog.slug}`}>
+                    <h3 className="mb-3 text-3xl">{featuredBlog.title}</h3>
+                    <p className="mb-5 text-[var(--ink-soft)]">
+                      {featuredBlog.subtitle || featuredBlog.excerpt}
+                    </p>
                   </Link>
+                  <div className="meta">
+                    {featuredBlog.author?.name && <span>{featuredBlog.author.name}</span>}
+                    {featuredBlog.author?.name && <span className="meta-divider"></span>}
+                    <span>{formatDate(featuredBlog.publishedAt)}</span>
+                    {featuredBlog.readingTime && (
+                      <><span className="meta-divider"></span><span>{featuredBlog.readingTime} min read</span></>
+                    )}
+                  </div>
                 </div>
+                <Link href={`/blog/${featuredBlog.slug}`} className="block">
+                  {featuredBlog.featuredImage && (
+                    <img
+                      src={featuredBlog.featuredImage.url}
+                      alt={featuredBlog.featuredImage.alt || featuredBlog.title}
+                      className="h-64 w-full border border-[var(--rule)] object-cover md:h-96"
+                    />
+                  )}
+                </Link>
               </article>
             </div>
           </section>
         )}
 
-        {/* Latest Articles */}
-        <section className="py-12 md:py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-bold mb-8">Latest Wisdom</h2>
+        <section className="border-t border-[var(--rule)] py-12 md:py-16">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <h2 className="mb-8">Latest wisdom</h2>
             {latestBlogs.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {latestBlogs.map((blog) => (
-                  <article key={blog.id} className="card overflow-hidden hover:shadow-lg transition flex flex-col">
+                  <article key={blog.id} className="flex flex-col border-t border-[var(--rule)] pt-5">
                     <Link href={`/blog/${blog.slug}`} className="block">
                       {blog.featuredImage && (
-                        <div className="relative h-48 overflow-hidden">
-                          <img
-                            src={blog.featuredImage.url}
-                            alt={blog.featuredImage.alt || blog.title}
-                            className="w-full h-full object-cover hover:scale-105 transition duration-300"
-                          />
-                        </div>
+                        <img
+                          src={blog.featuredImage.url}
+                          alt={blog.featuredImage.alt || blog.title}
+                          className="mb-5 h-48 w-full border border-[var(--rule)] object-cover"
+                        />
                       )}
                     </Link>
-                    <div className="p-6 flex flex-col flex-1">
-                      {blog.category && (
-                        <Link
-                          href={`/category/${blog.category.slug}`}
-                          className="inline-block w-fit text-xs font-semibold text-[var(--color-accent)] uppercase tracking-wider mb-2 hover:text-[var(--color-accent-light)]"
-                        >
-                          {blog.category.name}
-                        </Link>
-                      )}
-                      <Link href={`/blog/${blog.slug}`}>
-                        <h3 className="text-xl font-bold mb-2 hover:text-[var(--color-primary)]">
-                          {blog.title}
-                        </h3>
-                        <p className="text-sm text-[var(--color-text-secondary)] mb-4 flex-grow">
-                          {blog.excerpt}
-                        </p>
+                    {blog.category && (
+                      <Link
+                        href={`/category/${blog.category.slug}`}
+                        className="mb-2 w-fit text-xs font-semibold uppercase tracking-[0.08em]"
+                      >
+                        {blog.category.name}
                       </Link>
-                      <div className="meta text-xs">
-                        <span>{formatDate(blog.publishedAt)}</span>
-                        {blog.readingTime && (
-                          <>
-                            <span className="meta-divider"></span>
-                            <span>{blog.readingTime} min</span>
-                          </>
-                        )}
-                      </div>
+                    )}
+                    <Link href={`/blog/${blog.slug}`}>
+                      <h3 className="mb-2 text-xl leading-tight">{blog.title}</h3>
+                      <p className="mb-4 text-sm text-[var(--ink-soft)]">
+                        {blog.excerpt}
+                      </p>
+                    </Link>
+                    <div className="meta mt-auto text-xs">
+                      <span>{formatDate(blog.publishedAt)}</span>
+                      {blog.readingTime && (
+                        <><span className="meta-divider"></span><span>{blog.readingTime} min</span></>
+                      )}
                     </div>
                   </article>
                 ))}
               </div>
             ) : (
-              <div className="text-center py-12">
-                <p className="text-xl text-[var(--color-text-secondary)] mb-6">
+              <div className="py-12">
+                <p className="mb-6 text-xl text-[var(--ink-soft)]">
                   No published articles yet.
                 </p>
               </div>
@@ -222,11 +204,10 @@ export default async function Home() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-white mt-12 border-t border-[var(--color-border)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-[var(--color-text-secondary)]">
-          <p>&copy; 2026 Bluish Boy. All rights reserved.</p>
-          <p className="mt-2 text-sm">Wisdom for the journey.</p>
+      <footer className="mt-auto border-t border-[var(--rule)]">
+        <div className="mx-auto max-w-7xl px-5 py-5 text-sm text-[var(--ink-soft)] sm:px-8">
+          <p className="mb-1">© 2026 Bluish Boy. All rights reserved.</p>
+          <p className="mb-0">Wisdom for the journey.</p>
         </div>
       </footer>
     </div>
