@@ -23,6 +23,14 @@
   text-underline-offset: 3px;
 }
 
+.reading-paths a.rp-button:not(.rp-button-secondary) {
+  color: var(--leaf, #e6d29a);
+}
+
+.reading-paths a.rp-button:not(.rp-button-secondary):hover {
+  color: var(--leaf, #e6d29a);
+}
+
 .reading-paths button:focus-visible,
 .reading-paths a:focus-visible,
 .reading-paths input:focus-visible {
@@ -180,7 +188,7 @@
   border: 0;
   border-radius: 3px;
   background: var(--kumkum);
-  color: var(--on-kumkum);
+  color: var(--leaf, #e6d29a);
   font-weight: 600;
   text-decoration: none;
 }
@@ -188,7 +196,7 @@
 .rp-button:hover {
   border-color: #252e8d;
   background: #252e8d;
-  color: #fff;
+  color: var(--leaf, #e6d29a);
 }
 
 .rp-path-card > .rp-button { width: 100%; }

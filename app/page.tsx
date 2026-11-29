@@ -85,11 +85,11 @@ export default async function Home() {
             className="block h-[22rem] w-full object-cover sm:h-[28rem] md:h-[38rem]"
           />
           <div className="absolute inset-x-0 bottom-0 flex justify-center px-5 pb-5 sm:px-8 sm:pb-8">
-            <div className="w-full max-w-2xl bg-[var(--leaf)]/95 px-5 py-5 text-center sm:px-8">
-              <h1 className="mb-2 max-w-none text-3xl sm:text-4xl md:text-5xl">
+            <div className="w-full max-w-2xl bg-[var(--leaf)]/75 px-5 py-5 text-center sm:px-8">
+              <h1 className="mb-2 max-w-none text-3xl text-[var(--ink)]/75 sm:text-4xl md:text-5xl">
                 Your Journey Back to Krishna Begins Here
               </h1>
-              <p className="mb-0 text-base sm:text-lg leading-[1.6] text-[var(--ink-soft)]">
+              <p className="mb-0 text-base text-[var(--ink-soft)]/75 sm:text-lg leading-[1.6]">
                 Bhakti Yoga, Bhagavad Gita and Vedic wisdom, explained simply for every seeker.
               </p>
             </div>
