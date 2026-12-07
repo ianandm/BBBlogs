@@ -283,119 +283,253 @@ const lessons: Lesson[] = [
   },
   {
     week: 2,
-    suggestedTitle: 'Different Traditions, Shared Questions',
+    suggestedTitle: 'Looking at the Cultural Background',
     chapters: [
       { title: 'Chapter 3: Looking at the Cultural Background', url: `${bookURL}3/` },
       { title: 'Chapter 4: Understanding Kṛṣṇa and Christ', url: `${bookURL}4/` },
     ],
-    summary: 'Chapter 3 looks at how the Bhagavad-gītā is understood within Indian spiritual culture. It includes a discussion of a commentary by the teacher Śaṅkara and a correspondence between Prabhupāda and a professor about how to interpret religious texts. Prabhupāda argues for understanding Krishna as a personal form of God and says that readers should consider the Gītā within its devotional tradition. The chapter includes strong criticism of interpretations the author disagrees with, so this lesson presents his position as one viewpoint rather than a neutral account of every tradition.\n\nChapter 4 is a conversation between Prabhupāda and a Christian monk. They talk about the names Christ, Christos, and Krishna, and about chanting, devotion, and following religious teachings. The speakers find a point of connection in devotion to God, while also disagreeing about what their scriptures mean and how they should be followed. Reading it as a dialogue helps children notice who is speaking and that people can discuss important differences without turning every disagreement into a fight. The lesson summarizes the exchange; it does not decide which theology is correct.',
+    summary: String.raw`Looking at the Cultural Background
+
+A long time ago in India, there lived a very famous, super-smart teacher named Shankara. Thousands of people listened to him because he knew so much about ancient books and the secrets of the universe. Over time, many of Shankara’s followers started teaching a very specific idea: they said that God doesn't have a real face, a name, or a personality. They believed that God is just an invisible energy, an empty space, or a bright light floating everywhere. Because of this, they told people, "You don't need to pray to Lord Krishna or love Him as a person!"
+
+However, in this chapter, the author (Srila Prabhupada) shows that those followers were totally wrong about what their own teacher believed! To prove it, he shares a beautiful nine-verse poem written by Shankara himself. In this poem, Shankara praises Lord Krishna as a real, wonderful person and celebrates Krishna’s famous guidebook of wisdom, the Bhagavad-gita.
+
+Why Did Shankara Teach About "Invisible Energy" at First?
+Before diving into the poem, the author explains a clever secret about Shankara. When Shankara was alive, many people in India believed that the ultimate goal of life was "nothingness" or a giant empty void. If Shankara had immediately told them about a spiritual world full of singing, dancing, cows, and a personal God named Krishna, they wouldn't have understood him at all! They would have thought Krishna was just an ordinary human being with a regular body like ours.
+
+So, Shankara took things step-by-step. First, he taught people to look past the physical world of stuff and toys—he called this temporary world an illusion. He wanted them to understand that God is not made of ordinary dirt, water, or flesh like human bodies are. God’s body is completely spiritual, eternal, and made of pure joy and knowledge. Once Shankara helped people stop thinking of God as an ordinary man, he wrote his poem to reveal the bigger truth: Krishna is the Supreme Teacher of the universe, and loving Him is the best thing anyone can do.
+
+The Pictures in Shankara’s Poem
+Shankara’s poem uses colorful word-pictures to help us understand how amazing Krishna and the Bhagavad-gita are:
+
+* The Gita is like sweet, healthy milk: Shankara compares the ancient books of wisdom (called the Upanishads) to a big herd of gentle cows. He says Lord Krishna—who grew up as a cowherd boy—is the one milking the cows. Krishna’s friend Arjuna is like a little calf, and the Bhagavad-gita is the warm, sweet milk of wisdom that comes out. Anyone who wants to grow strong in spirit gets to drink that delicious milk!
+* Krishna is a brave boatman: Sometimes, life can feel like trying to swim across a terrifying, stormy river. Shankara describes a massive ancient battle as a giant, dangerous river. The enemy warriors were like steep riverbanks, snapping alligators, deadly sharks, crashing waves, and spinning whirlpools. Even in the middle of all that danger, Arjuna and his brothers made it across safely. Why? Because Lord Krishna was their boatman, steering them safely to the other side!
+* Wisdom is like a blooming lotus flower: A great ancient writer named Vyasa collected all these true stories and put them into a giant history book called the Mahabharata. Shankara says Vyasa brightened the lamp of wisdom by filling it with the oil of these stories. He compares the book to a spotless, giant lotus flower floating on the water. The Bhagavad-gita is the irresistibly sweet smell coming from the center of the flower, and wise, happy people are like little bees buzzing around every day to sip the nectar.
+* Krishna’s kindness gives superpowers: Shankara bows down to Krishna and calls Him the "wish-fulfilling tree" for anyone who loves Him. In one hand, Krishna holds a wooden staff for guiding cows; in the other hand, He touches His thumb and pointer finger together in a special sign of divine knowledge. Shankara says Krishna is so full of happiness and kindness that when He helps someone, amazing things happen—a person who cannot speak can suddenly give brilliant speeches, and a person who cannot walk can climb right over the tallest mountains!
+* Even the gods sing Krishna’s praises: In the final verse of the poem, Shankara reminds us that Krishna isn't just admired by regular people on Earth. Even the powerful beings who run the universe—like Brahma the creator, Indra the king of heaven, and Shiva—sing songs to honor Krishna. Yogis who sit quietly in deep meditation are searching their minds just to catch a glimpse of Him.
+
+Don't Get Trapped by Brainpower Alone!
+One of Shankara’s strongest warnings in this chapter is for people who think they can figure out God just by being super smart. Some scholars love to show off by memorizing big dictionary words, arguing about tricky grammar rules, and making up complicated guesses about the universe.
+
+Shankara calls this "word jugglery" and gives a very famous wake-up call: "You intellectual fools, just worship Govinda (Krishna)! Your fancy grammar rules and clever word games will not save you when your time in this world is up!" Studying big words without love in your heart is a waste of time. The real point of all ancient books isn't to win arguments—it's to help us become friends with Krishna.
+
+The Big Lesson: Don't Be Like a Sleepy Owl
+At the end of the chapter, the author compares people who ignore Krishna to owls hiding in the dark. Imagine a bright, sunny morning where golden sunlight is shining everywhere, warming up the whole world. While everyone else enjoys the sunshine, an owl squeezes its eyes tight shut and hides in a dark tree hollow because it is afraid of the bright light!
+
+The author explains that people who claim Krishna isn't real—or who twist the Bhagavad-gita to hide Krishna's personality—are acting just like those owls. Shankara tried his best to point his students toward the bright sunshine of Krishna and His teachings. When we open our eyes, read the Bhagavad-gita as it really is, and offer our love and respect to Krishna, we step out of the darkness and find true joy, safety, and wisdom.`,
     keyTakeaways: [
-      'Chapter 3 includes both devotional writing and an exchange of differing views about the Bhagavad-gītā.',
-      'Chapter 4 is a dialogue, so distinguish Prabhupāda’s claims from the other speaker’s responses.',
-      'The conversation explores whether people from different traditions can direct devotion toward God.',
-      'The source argues that readers should take religious teachings seriously and consider their context.',
+  'Shankara’s poem shows that Krishna can be understood as a real, personal Supreme Person.',
+  'The Bhagavad-gita is compared to nourishing wisdom that strengthens the spirit.',
+  'Memorizing words or winning arguments is less important than loving and serving Krishna.',
+  'Krishna’s teachings guide people from darkness toward joy, safety, and wisdom.',
     ],
     vocabulary: [
-      { term: 'Dialogue', definition: 'A conversation in which people share ideas and respond to one another.' },
-      { term: 'Interpretation', definition: 'An explanation of what a text, word, or teaching means.' },
-      { term: 'Devotion', definition: 'Deep respect and dedication; here, devotion to God as described by the speakers.' },
+  { term: 'Illusion', definition: 'A temporary view that mistakes the physical world for the deepest reality.' },
+  { term: 'Upanishads', definition: 'Ancient spiritual books of wisdom discussed in Shankara’s poem.' },
+  { term: 'Supreme Person', definition: 'The spiritual being described in this lesson as Krishna, the Supreme Lord.' },
+  { term: 'Word jugglery', definition: 'Using clever words and arguments without love or genuine understanding.' },
+  { term: 'Bhagavad-gita', definition: 'Krishna’s guidebook of spiritual wisdom, given to Arjuna during the Mahabharata battle.' },
     ],
     reflectionQuestions: [
-      'What did the two speakers seem to agree about, and where did their views differ?',
-      'Why is it useful to identify which person is making a claim in a conversation?',
-      'How can you respectfully discuss a belief that is different from your own?',
+  'Why does the lesson say that knowledge without love is incomplete?',
+  'Which picture in Shankara’s poem helps you understand Krishna or the Bhagavad-gita most clearly?',
+  'When can studying big words or memorizing facts become more important than understanding and kindness?',
+  'What does the “sleepy owl” picture teach us about being open to spiritual wisdom?',
     ],
     quiz: [
-      { question: 'What format is used in Chapter 4?', answer: 'A conversation between Prabhupāda and a Christian monk.' },
-      { question: 'Name one subject discussed in that conversation.', answer: 'Examples include names for God, chanting, devotion, or how to follow scripture.' },
-      { question: 'Do the two speakers agree on every interpretation?', answer: 'No. The chapter presents points of agreement as well as different interpretations.' },
-      { question: 'When summarizing a dialogue, whose claim should a reader identify?', answer: 'The reader should make clear which speaker expresses each claim.' },
+  { question: 'Why did Shankara first teach some people to look beyond the physical world?', answer: 'He wanted them to understand that God is spiritual and not merely an ordinary human body before explaining the personal nature of Krishna.' },
+  { question: 'What does Shankara compare the Upanishads, Krishna, Arjuna, and the Bhagavad-gita to?', answer: 'He compares them to cows, a cowherd milking the cows, a calf, and the nourishing milk of wisdom.' },
+  { question: 'What is “word jugglery”?', answer: 'It means using clever vocabulary and arguments to display intelligence without developing love or genuine understanding.' },
+  { question: 'What is the meaning of the sleepy owl picture?', answer: 'It describes people who avoid spiritual truth by hiding from the “sunlight” of Krishna’s wisdom.' },
+  { question: 'According to the summary, what is the real purpose of ancient books?', answer: 'Their purpose is to help people become friends with Krishna and live with wisdom and devotion.' },
     ],
-    moralValues: ['Respectful dialogue', 'Listening across differences', 'Fairly representing another person’s view'],
-    suggestedCategory: 'Interfaith dialogue and tradition',
+moralValues: ['Love and respect for Krishna', 'Humility instead of intellectual pride', 'Open-minded learning', 'Using wisdom for kindness and spiritual growth'],
+suggestedCategory: 'Krishna, the Bhagavad-gita, and spiritual wisdom',
     editorialWarnings: [
       'Draft for editorial approval only; not published.',
-      'The source contains theological claims and disagreement about religious texts; present these as the speakers’ views.',
-      'Chapter 3 discusses historical and cultural interpretations. Verify any specific historical claim independently before presenting it as fact.',
-      'Chapter 4 includes adult debate about religious practice. Review wording and context for ages 8–15.',
+      'The summary presents Srila Prabhupada’s interpretation of Shankara’s teachings and should be clearly identified as that viewpoint.',
+      'Historical and theological claims in the chapter should be checked independently before publication.',
+      'Review age-appropriate wording and imagery for children ages 8–15.',
     ],
   },
   {
     week: 3,
-    suggestedTitle: 'Yoga, the Mind, and Questions About Society',
+    suggestedTitle: 'Finding Happiness, True Yoga, and a Peaceful World',
     chapters: [
       { title: 'Chapter 5: Practicing Yoga in the Age of Quarrel', url: `${bookURL}5/` },
       { title: 'Chapter 6: Finding the Cure for Today’s Social Ills', url: `${bookURL}6/` },
     ],
-    summary: 'Chapter 5 explains that the word yoga can mean more than stretches or exercise. In the author’s view, yoga is a way to train attention and bring the mind toward spiritual understanding. He discusses the difference between an individual’s awareness and the Supersoul, which he describes as present everywhere, and argues that devotional practice can connect a person’s focus with God. The chapter recommends chanting as a practice for the current age. These descriptions express the book’s religious teachings, not independently verified scientific conclusions.\n\nChapter 6 gathers interviews and conversations about problems in society, including crime, welfare, leadership, and science. A recurring argument is that changing rules alone may not address the motives behind harmful actions; the author emphasizes education, values, and spiritual understanding. He also makes broad and sometimes sharply worded claims about governments, social groups, and scientific ideas. Those claims need careful context and fact-checking before children encounter them. This overview describes the chapter’s themes without treating its political or scientific arguments as settled facts.',
+    summary: String.raw`Finding Happiness, True Yoga, and a Peaceful World
+
+In Chapters 5 and 6 of The Science of Self-Realization, the author (Srila Prabhupada) explores two big questions that matter to everyone: How do we truly connect with God in a busy, modern world? And how can we fix big problems like crime and unfairness so that everyone can live together in peace?
+
+Written in clear, everyday ideas, these two chapters show that the secret to both personal happiness and a peaceful neighborhood starts right inside our own hearts.
+
+Part 1: Real Yoga and the Best Friend Inside Your Heart (Chapter 5)
+When most people today hear the word yoga, they picture someone stretching on a mat, bending into tricky shapes, or doing breathing exercises. While stretching is good exercise, the author explains that real yoga is much deeper than gymnastics!
+
+The word yoga actually means "linking up" with God.
+
+Two Souls Inside You
+To explain how yoga works, the author tells us a wonderful secret about who lives inside our bodies. Right inside your heart, there are actually two souls sitting side by side:
+
+1. You (the individual soul): You can only feel what is happening inside your own body. If you stub your toe, you feel it, and you can tell your hand to rub it.
+2. God (the Supersoul): God is sitting right next to you in your heart as a loyal best friend and a gentle guide. Unlike us, God is present everywhere at the exact same time—inside every person, every puppy, every bird, and even inside tiny atoms! Just like the sun shines in the sky above everyone's head at once, God is watching over everyone simultaneously.
+
+True yoga means tuning in to that Best Friend inside your heart and connecting your thoughts and actions to His wisdom.
+
+Why Chanting Works Best Today
+Thousands of years ago, ancient yogis practiced connecting with God by sitting completely still in quiet forests, controlling their senses, and meditating for thousands of years. Even back then, a brave warrior named Arjuna told Lord Krishna, "This kind of strict meditation is way too hard for me!"
+
+In today's noisy, busy world—which ancient books call the Age of Quarrel—sitting silently in a forest is nearly impossible. Plus, the author warns that some fake teachers claim you can do whatever unhealthy things you want and still succeed at meditation. Real spiritual growth requires cleaning up our habits, especially controlling what we eat and what we say.
+
+So, if strict forest meditation is too hard today, how can anyone succeed at yoga? Around five hundred years ago, a golden teacher named Lord Caitanya showed the world an easy, joyful shortcut. Instead of struggling with difficult exercises, He taught people to practice bhakti-yoga (the yoga of love) simply by singing and chanting the names of God—like the Hare Krishna mantra—and sharing delicious, blessed food.
+
+When you fill your mind with joyful music, good food, and thoughts of God, your senses naturally turn away from bad habits, just like a child who stops playing with broken toys when handed a brand-new bicycle!
+
+Part 2: How to Cure Crime and Build a Peaceful World (Chapter 6)
+In Chapter 6, a Chicago police officer named Lieutenant Mozee visits Srila Prabhupada to ask a very serious question: Why is there so much crime in the world, and how can we stop it?
+
+The author gives an answer that surprises the police officer: Punishing people and building more jails will never stop crime on their own. To stop crime, we have to clean people’s hearts.
+
+Why Laws Alone Aren't Enough
+Think about someone who steals or hurts others. Do they break the rules because they don't know the law? No! Almost everyone knows that stealing is illegal and that getting caught means going to jail. They still make bad choices because their hearts are "sick" with greed, anger, and selfishness. Putting someone in jail without helping their heart change is like putting a bandage over a splinter without taking the splinter out.
+
+Sharing God's Playground
+The police officer agrees that crime happens whenever one person tramples on someone else's rights. The author takes this idea even deeper: Everything in the universe belongs to God.
+
+Imagine a giant playground built by a loving parent for all of their children. Every child has the right to play on the swings, slide down the slides, and share the snacks. Trouble only starts when one kid yells, "This whole playground is MINE!" and pushes everyone else off. In the same way, when people forget that the Earth belongs to God and try to hoard everything for themselves, greed and fighting begin.
+
+Humans vs. Puppies
+Why do humans need to learn about God to live peacefully? The author points out a simple difference between people and pets. Both humans and dogs eat, sleep, protect themselves, and raise families. The special superpower that only human beings have is the ability to ask big questions, learn about God, and follow higher rules of kindness and fairness.
+
+If you lock twelve puppies in a small room together, they will eventually start barking, snapping, and fighting over toys because they don't know any better. Similarly, if human beings grow up without ever learning how to love God and respect others, society becomes loud, angry, and unsafe.
+
+A Hospital for the Heart
+To fix this problem, the author suggests opening "spiritual hospitals" in every neighborhood—not just in poor areas, and not just in rich areas, because greed and anger can make anyone's heart sick, no matter how much money they have in the bank!
+
+In fact, having too much money can sometimes make it harder to remember God, because wealthy people often start thinking they don't need anyone's help. Whether someone is rich or poor, or whether they are Christian, Muslim, Hindu, or anything else, the cure is the same: learn to truly love God and follow His rules of kindness.
+
+If leaders help communities come together to sing God's names, celebrate together, and share healthy, blessed meals, people’s hearts naturally become cleaner, happier, and more peaceful. When your heart is full of joy and friendship, you don't want to hurt or steal from anyone—you just want to share!`,
     keyTakeaways: [
-      'Chapter 5 presents yoga as a spiritual discipline involving the mind and senses, not only body postures.',
-      'The author recommends devotional chanting as a practical form of yoga for the current age; this is his religious view.',
-      'Chapter 6 applies the author’s spiritual framework to social questions such as crime and welfare.',
-      'The chapter’s claims about social causes and scientific debates require careful editorial framing.',
+      'Real yoga is presented as a loving connection with God, not merely physical exercise.',
+      'The individual soul and Supersoul are described as being together in the heart.',
+      'Chanting God’s names and sharing blessed food are presented as an easy practice for busy modern life.',
+      'Punishment may control behavior, but the author argues that crime requires a change in the heart.',
+      'Peace begins when people remember that everything belongs to God and learn kindness, fairness, and self-control.',
     ],
     vocabulary: [
-      { term: 'Yoga', definition: 'In this book, a spiritual practice for directing attention and connecting with the Supreme; other traditions may define yoga differently.' },
-      { term: 'Supersoul', definition: 'The author’s term for God’s presence within all living beings.' },
-      { term: 'Saṅkīrtana', definition: 'Congregational chanting or singing of sacred names, as described in the book.' },
+      { term: 'Yoga', definition: 'In this lesson, the practice of linking thoughts and actions with God.' },
+      { term: 'Individual soul', definition: 'The eternal inner self that experiences life within one particular body.' },
+      { term: 'Supersoul', definition: 'The author’s name for God as the inner best friend and guide present within all beings.' },
+      { term: 'Bhakti-yoga', definition: 'The yoga of love, practiced through chanting, singing, sharing food, and other acts of devotion.' },
+      { term: 'Spiritual hospital', definition: 'A community center for helping people improve their hearts and lives through spiritual learning.' },
     ],
     reflectionQuestions: [
-      'How is the book’s meaning of yoga different from exercise alone?',
-      'What kinds of causes for social problems does Chapter 6 discuss?',
-      'When a speaker makes a strong claim about society or science, what questions could an editor ask before presenting it to children?',
+      'How is connecting with God different from only exercising or stretching the body?',
+      'Why does the summary describe God as both the Supersoul and a loyal best friend?',
+      'How could joyful music, good habits, and kind relationships make it easier to avoid bad choices?',
+      'Why might helping someone change their heart matter as much as punishing bad behavior?',
+      'What does sharing the playground teach us about ownership, fairness, and respect?',
     ],
     quiz: [
-      { question: 'How does Chapter 5 describe yoga beyond physical postures?', answer: 'As a spiritual practice involving focus, the mind, and a relationship with the Supreme, according to the author.' },
-      { question: 'What practice does the author recommend in Chapter 5?', answer: 'Devotional chanting, presented as the author’s recommendation.' },
-      { question: 'What kinds of topics appear in Chapter 6?', answer: 'Interviews discuss topics such as crime, social organization, government, science, and welfare.' },
-      { question: 'Should Chapter 6’s social explanations be presented as verified facts?', answer: 'No. They should be attributed to the author and independently reviewed if presented as factual claims.' },
+      { question: 'What does real yoga mean in Chapter 5?', answer: 'It means linking our thoughts and actions to God and tuning in to the Supersoul within the heart.' },
+      { question: 'Why does the author recommend chanting in the modern age?', answer: 'The author presents bhakti-yoga and chanting as a joyful and practical way to practice in a busy age.' },
+      { question: 'Why are jails not enough to stop crime, according to the author?', answer: 'Because he believes greed and selfishness remain in the heart unless people receive spiritual and moral education.' },
+      { question: 'What does the playground picture teach?', answer: 'It teaches that people should share God’s creation instead of claiming and hoarding everything for themselves.' },
+      { question: 'What is a “spiritual hospital” in this summary?', answer: 'A community center that helps people improve their hearts through spiritual learning and kind practice.' },
     ],
-    moralValues: ['Self-discipline', 'Compassion for people facing difficulties', 'Thinking critically about social claims'],
-    suggestedCategory: 'Yoga, society, and values',
+    moralValues: ['Self-discipline', 'Compassion', 'Fairness and sharing', 'Peaceful community', 'Respect for the spiritual nature of every person'],
+    suggestedCategory: 'Real yoga, kindness, and peaceful society',
     editorialWarnings: [
       'Draft for editorial approval only; not published.',
-      'Chapter 5 describes a specific devotional understanding of yoga; do not present it as the only neutral or universally accepted definition.',
-      'Chapter 6 contains broad and sometimes polemical claims about crime, politics, science, and social groups. An editor should check context, accuracy, and age suitability.',
-      'No claims in this summary have been independently fact-checked.',
+      'The lesson presents the author’s devotional explanation of yoga, the Supersoul, chanting, crime, and society.',
+      'The summary uses comparisons with puppies, wealth, and crime that should be reviewed for age-appropriate wording and respectful framing.',
+      'Religious, sociological, and historical claims in Chapters 5 and 6 have not been independently fact-checked.',
     ],
   },
   {
     week: 4,
-    suggestedTitle: 'A Journey Toward Self-Understanding and Love',
+    suggestedTitle: 'Discovering Who You Really Are and How to Be Truly Happy',
     chapters: [
       { title: 'Chapter 7: Returning to the Eternal Religion', url: `${bookURL}7/` },
       { title: 'Chapter 8: Reaching Life’s Perfection', url: `${bookURL}8/` },
     ],
-    summary: 'Chapter 7 opens with a prayer the author wrote while arriving in America. The prayer describes his uncertainty about the task ahead and asks for help sharing his spiritual message. Other selections discuss compassion, religious identity, and what it means to help people. They show the author’s belief that spiritual teaching should lead people toward care and understanding. Some selections also contain strong statements about society and religion, which should be read with their historical and conversational context.\n\nChapter 8 focuses on the question “Who am I?” The author uses the image of a dusty mirror: if the mirror is cleaned, a person can see a reflection more clearly. He compares this with clearing confusion about identity. The chapter presents the author’s view that people are more than their bodies and that human life can be used to understand a relationship with God. It describes love and service to God as the highest spiritual goal. These are the author’s religious teachings, not independently verified facts. A useful discussion point for children is how the chapter’s idea of love-as-service connects with everyday kindness, while recognizing that the book gives it a specifically devotional meaning.',
+    summary: String.raw`Discovering Who You Really Are and How to Be Truly Happy
+
+In Chapters 7 and 8 of The Science of Self-Realization, the author (Srila Prabhupada) shares two big adventures: sailing across the ocean to bring ancient wisdom to a brand-new land, and discovering the secret to wiping away sadness, worry, and confusion.
+
+Written like a guidebook for life, these chapters explain that you are much more than just your physical body—you are an eternal spark of joy connected to God!
+
+Part 1: A Brave Journey and the Secret of the Soul (Chapter 7)
+In September 1965, an elderly teacher named Srila Prabhupada arrived in Boston Harbor on a cargo ship after a long, bumpy journey from India. He didn't arrive with pockets full of money or famous friends—he came carrying only boxes of ancient wisdom books and a giant heart full of kindness.
+
+Standing on the ship, he wrote a heartfelt prayer to Lord Krishna. He noticed that people in the modern world were super busy chasing toys, money, and big buildings, thinking those things would make them completely happy. He prayed, "Dear Lord, I am just like a little puppet in Your hands. Please give me the words to help people understand Your message of love so they can find real happiness."
+
+Later, speaking to students and leaders at a university in Africa, he shared the secret of who we really are:
+
+* You are not your clothes—and you are not your body! Imagine wearing a red shirt today and a green jacket tomorrow. When you take off an old coat and put on a new one, you haven't changed—only your outfit has! The author explains that our bodies are just temporary outfits. Inside every living creature—whether a human, a puppy, an elephant, a bird, or even a tiny ant—lives a spirit soul.
+* How small is a soul? The soul is tinier than an atom—ancient books say it is one ten-thousandth the size of the tip of a single hair! Even though doctors cannot see the soul under a microscope, we know it is there because it brings the body to life. Without the soul, a body cannot grow, smile, or move.
+* A tiny spark of a giant fire: Just like a single drop of ocean water has the exact same salty ingredients as the giant ocean, every spirit soul is a tiny spark of God. Because we come from God, we are eternal—meaning the real "you" was never born and never dies!
+* Build on spiritual ground: The author warns students not to copy nations that only build tall skyscrapers and dangerous weapons while forgetting about God. Without spiritual wisdom, a storm or a war can knock down everything we build. True progress means growing wiser and kinder on the inside.
+
+Part 2: Wiping the Dust Off the Mirror of Your Heart (Chapter 8)
+In Chapter 8, Srila Prabhupada speaks to a crowd in London about how to reach life’s perfection and stop worrying all the time. He uses several easy, everyday pictures to explain why people feel lost and how they can find peace:
+
+1. Don't Hide Like a Scared Rabbit!
+Some people look around and say, "I can't see God, so God must not exist!" The author compares this to a foggy morning in London. When thick gray mist covers the sky, you can't see the bright sun—but does that mean the sun disappeared? Of course not! The sun is way too giant to be covered by a tiny cloud; the fog is only covering your eyes.
+
+Even funnier, when a wild rabbit sees danger coming and cannot run away, it squeezes its eyes tight shut and thinks, "If I can't see the problem, it isn't there!" Saying "God isn't real" just because we haven't looked closely at nature—like the amazing symmetrical patterns painted on a butterfly's wings or a blooming flower—is just like closing our eyes in the fog.
+
+2. Cleaning a Dusty Mirror
+Why do we forget our connection with God? Imagine looking into a mirror that hasn't been cleaned in years. Because it is covered in thick dust and fingerprints, you can't see your own face!
+
+Your heart is just like that mirror. Every day, it takes pictures of everything we see, chase, and worry about, until the mirror gets dusty and we forget who we really are. In ancient times, people cleaned their hearts through strict forest meditation or reading thousands of giant philosophy books. Today, those paths are way too slow and difficult. Instead, a great teacher named Lord Caitanya gave everyone an easy, joyful feather-duster for the heart: singing and chanting the names of God (the Hare Krishna mantra).
+
+3. Sweet Candy That Tastes Bitter at First
+If chanting God's name is so wonderful, why do some people resist it at first? Imagine a kid who has a nasty tummy sickness called jaundice. If you hand a sick person a piece of delicious rock candy, their sick taste buds will make it taste super bitter! Funny enough, doctors say eating that exact sweet sugar is the cure for the sickness. Once they keep taking it and get better, they suddenly say, "Hey, this candy is super sweet!"
+
+In the same way, when our hearts are cluttered with selfishness, spiritual practice might feel strange at first—but if we stick with it, our hearts heal and we taste pure joy.
+
+4. The Ultimate Safety Net
+In life, unexpected problems pop up like sudden forest fires—storms, sickness, and accidents happen even when we have strong houses, fast airplanes, and smart doctors. Those things help us, of course, but nothing in the physical world can protect us forever.
+
+When we clean the mirror of our hearts and realize, "I am a loving child and helper of God," all our heavy fears melt away. We know that God is always watching over us, guiding us, and keeping our true spirit safe forever.`,
     keyTakeaways: [
-      'Chapter 7 includes a personal prayer and later discussions about compassion and spiritual purpose.',
-      'Chapter 8 uses the mirror image to explain the author’s idea of clearing confusion about the self.',
-      'The author presents loving service to God as the goal of spiritual practice.',
-      'The chapters invite readers to reflect on identity, purpose, and how people treat one another.',
+      'The body is compared to a temporary outfit; the real person is described as an eternal spirit soul.',
+      'Every soul is presented as a tiny spark of God, eternally connected to the Supreme.',
+      'Prayers and chants can help people remember their identity and relationship with God.',
+      'The dusty-mirror picture explains how distraction and selfishness hide the self.',
+      'Spiritual practice is described as a safety net that brings peace even when physical things fail.',
     ],
     vocabulary: [
-      { term: 'Compassion', definition: 'Noticing another person’s difficulty and wanting to help.' },
-      { term: 'Identity', definition: 'A person’s understanding of who they are.' },
-      { term: 'Devotional service', definition: 'Loving service to God, which the author presents as a spiritual goal.' },
+      { term: 'Spirit soul', definition: 'The eternal inner being described in this lesson as giving the body life.' },
+      { term: 'Eternal', definition: 'Existing without a beginning or end, as the lesson describes the true self.' },
+      { term: 'Dusty mirror', definition: 'A picture for a heart covered by worry, selfishness, and distraction.' },
+      { term: 'Hare Krishna mantra', definition: 'A sacred chant recommended in the lesson for remembering God and clearing the heart.' },
+      { term: 'Safety net', definition: 'Spiritual connection that gives lasting trust and protection beyond temporary physical things.' },
     ],
     reflectionQuestions: [
-      'What might the dusty-mirror image help a reader think about?',
-      'How can compassion show up in an ordinary day at school or at home?',
-      'How does Chapter 8 connect love with service? What parts are the author’s religious viewpoint?',
+      'How does thinking of the body as a temporary outfit help explain the idea of the spirit soul?',
+      'What are some things that make the “mirror” of your heart dusty?',
+      'Why might chanting or prayer feel difficult at first, and how could patience help?',
+      'When physical plans fail, what kinds of hope and protection could a spiritual viewpoint offer?',
+      'How can remembering that every living being has a spiritual side change the way you treat others?',
     ],
     quiz: [
-      { question: 'What kind of text opens Chapter 7?', answer: 'A prayer written by the author while arriving in America.' },
-      { question: 'What does the mirror image represent in Chapter 8?', answer: 'The author uses it to describe clearing confusion that obscures self-understanding.' },
-      { question: 'What does the author present as the goal of spiritual practice?', answer: 'Love and devotional service to God, according to the chapter.' },
-      { question: 'Are these spiritual teachings presented as independently verified facts?', answer: 'No. They are clearly identified as the author’s religious teachings.' },
+      { question: 'What does Prabhupada compare the body to in Chapter 7?', answer: 'A temporary outfit that the eternal person changes as the soul continues.' },
+      { question: 'What does the tiny-spark-and-fire picture explain?', answer: 'It explains that every soul shares the nature of God even though each soul is individual and much smaller.' },
+      { question: 'What does the dusty mirror represent?', answer: 'A heart covered by worry, selfishness, and distractions that makes it hard to remember the self and God.' },
+      { question: 'Why does the summary use the candy example?', answer: 'To explain that spiritual practice may feel difficult during inner sickness but can become joyful as the heart heals.' },
+      { question: 'What is the ultimate safety net in the summary?', answer: 'It is the realization of a lasting loving relationship with God, which brings courage and peace.' },
     ],
-    moralValues: ['Compassion', 'Purposeful reflection', 'Love expressed through service'],
-    suggestedCategory: 'Purpose and devotional life',
+    moralValues: ['Self-awareness', 'Humility', 'Patience', 'Compassion for all living beings', 'Faith and courage'],
+    suggestedCategory: 'Self-realization and true happiness',
     editorialWarnings: [
       'Draft for editorial approval only; not published.',
-      'Chapters 7 and 8 contain religious doctrine and claims about identity, society, and spiritual life; attribute them to the author.',
-      'Some passages use strong comparisons and assumptions about other viewpoints. Keep the children’s summary neutral and review it for respectful, age-appropriate wording.',
-      'This draft has not been independently fact-checked.',
+      'The summary presents the author’s religious claims about souls, eternity, God, and chanting; these are viewpoints, not independently verified facts.',
+      'The rabbit, mirror, candy, and safety-net comparisons should be reviewed for age-appropriate clarity and respectful wording.',
+      'Historical details and theological claims in Chapters 7 and 8 have not been independently fact-checked.',
     ],
   },
 ]
@@ -414,15 +548,74 @@ function renderSummary(summary: string) {
     }
   }
 
+  const inlineFormattedText = (text: string) => {
+    const colonIndex = text.indexOf(':')
+    if (colonIndex > 0 && colonIndex < 70) {
+      return (
+        <>
+          <strong>{text.slice(0, colonIndex + 1)}</strong>
+          {text.slice(colonIndex + 1)}
+        </>
+      )
+    }
+    return text
+  }
+
   return blocks.map((block, index) => {
     const lines = block.split('\n')
-    if (block.startsWith('# ')) return <h3 key={index}>{block.slice(2)}</h3>
-    if (block.startsWith('## ')) return <h4 key={index}>{block.slice(3)}</h4>
+    const heading = block.trimStart()
+    if (heading.startsWith('# ')) return <h3 key={index}>{heading.slice(2)}</h3>
+    if (heading.startsWith('## ')) return <p className="nbp-summary-bold-heading" key={index}><strong>{heading.slice(3)}</strong></p>
+    if (
+      [
+        'Part 1: Real Yoga and the Best Friend Inside Your Heart (Chapter 5)',
+        'Two Souls Inside You',
+        'Why Chanting Works Best Today',
+        'Part 2: How to Cure Crime and Build a Peaceful World (Chapter 6)',
+        "Why Laws Alone Aren't Enough",
+        "Sharing God's Playground",
+        'Humans vs. Puppies',
+        'A Hospital for the Heart',
+      ].includes(block)
+    ) {
+      return <p className="nbp-summary-bold-heading" key={index}><strong>{block}</strong></p>
+    }
+    if (index === 0 && block.length <= 90) return <h3 key={index}>{block}</h3>
+    if (/^\d+\.\s.+$/.test(block) && block.length <= 90) {
+      return <h4 key={index}>{block.replace(/^\d+\.\s/, '')}</h4>
+    }
+    if (lines.every((line) => /^\*\s/.test(line))) {
+      return (
+        <ul className="nbp-summary-bullets" key={index}>
+          {lines.map((line) => (
+            <li key={line}>{inlineFormattedText(line.replace(/^\*\s/, ''))}</li>
+          ))}
+        </ul>
+      )
+    }
     if (lines.every((line) => /^\d+\.\s/.test(line))) {
-      return <ol key={index}>{lines.map((line) => <li key={line}>{line.replace(/^\d+\.\s/, '')}</li>)}</ol>
+      return (
+        <ol className="nbp-summary-numbered" key={index}>
+          {lines.map((line) => {
+            const text = line.replace(/^\d+\.\s/, '')
+            return <li key={line}>{inlineFormattedText(text)}</li>
+          })}
+        </ol>
+      )
     }
     if (block.startsWith('Key point:')) {
       return <p key={index}><strong>Key point:</strong>{block.slice('Key point:'.length)}</p>
+    }
+    if (
+      lines.length === 1 &&
+      block === block.trim() &&
+      block.length <= 90 &&
+      (
+        /^(Why Did|The Pictures|Don't Get|The Big Lesson|Part [12]:|Two Souls|Why Chanting|Why Laws|Sharing God's|Humans vs\.|A Hospital)/.test(block) ||
+        /^(Your heart is just|When we clean|In [^.]+,? the author|If you lock)/.test(block)
+      )
+    ) {
+      return <h4 key={index}>{block}</h4>
     }
     return <p key={index}>{block.replace(/\n/g, ' ')}</p>
   })
