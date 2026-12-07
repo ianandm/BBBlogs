@@ -88,7 +88,7 @@ export default function AdminDashboard() {
       <header className="bg-white shadow-sm sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <div>
-            <h1 className="text-2xl font-bold text-[var(--color-brand)]">Bluish Boy</h1>
+            <h1 className="header-brand text-2xl font-bold text-[var(--color-brand)]">bluish boy</h1>
             <p className="text-sm text-[var(--color-text-secondary)]">Blog Dashboard</p>
           </div>
           <button

@@ -41,7 +41,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         <div className="card p-8">
           <div className="text-center mb-8">
-            <h1 className="text-3xl mb-2 text-[var(--color-brand)]">Bluish Boy</h1>
+            <h1 className="header-brand text-3xl mb-2 text-[var(--color-brand)]">bluish boy</h1>
             <p className="text-[var(--color-text-secondary)]">Admin Dashboard</p>
           </div>
 

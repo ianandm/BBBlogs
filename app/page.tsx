@@ -69,7 +69,7 @@ export default async function Home() {
       <header className="mx-auto max-w-7xl px-5 py-6 border-b border-[var(--rule)] sm:px-8">
         <div className="flex items-center justify-between gap-4">
           <Link href="/" className="site-brand text-4xl font-bold leading-none sm:text-5xl">
-            Bluish Boy
+            bluish boy
           </Link>
           <Link href="/about" className="text-sm font-semibold underline sm:text-base">
             About us

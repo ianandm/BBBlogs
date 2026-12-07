@@ -85,9 +85,17 @@ a:hover {
 
 .site-brand,
 .site-brand:hover {
-  color: var(--kumkum) !important;
+  color: #2f6bff !important;
   text-decoration: none;
-  -webkit-text-stroke: 0.6px var(--kumkum);
+  -webkit-text-stroke: 0.6px #2f6bff;
+  font-family: var(--font-brand), Poppins, system-ui, sans-serif;
+  text-transform: lowercase;
+}
+
+.header-brand {
+  color: #2f6bff !important;
+  font-family: var(--font-brand), Poppins, system-ui, sans-serif;
+  text-transform: lowercase;
 }
 
 button,

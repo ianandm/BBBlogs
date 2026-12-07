@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hind, Rozha_One } from "next/font/google";
+import { Hind, Poppins, Rozha_One } from "next/font/google";
 import "./globals.css";
 
 const rozhaOne = Rozha_One({
@@ -14,6 +14,12 @@ const hind = Hind({
   subsets: ["latin"],
 });
 
+const poppins = Poppins({
+  weight: ["600", "700"],
+  variable: "--font-brand",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: "Bluish Boy | Bhakti Yoga, Bhagavad Gita & Krishna Wisdom",
   description: "Explore Bhakti Yoga, the Bhagavad Gita and the Mahabharata through simple articles, children’s stories and guided reading paths. Wisdom for the journey.",
@@ -24,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${rozhaOne.variable} ${hind.variable} h-full antialiased`}>
+    <html lang="en" className={`${rozhaOne.variable} ${hind.variable} ${poppins.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
