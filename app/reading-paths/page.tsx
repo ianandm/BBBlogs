@@ -12,13 +12,13 @@ type ReadingPlan = {
   tagline: string
   description: string
   goals: string[]
-  steps: { weeks: string; book: string; instruction: string }[]
+  steps: { weeks: string; book: string; instruction: string; href?: string }[]
 }
 
 const starterPaths = [
-  { level: 'Beginner', title: 'New to Bhakti', description: 'A gentle introduction to devotional practice and philosophy', books: 8, duration: '2–3 months', href: '/reading-paths/new-to-bhakti' },
+  { level: 'Beginner', title: 'New to Bhakti', description: 'A four-week introduction to devotional practice and philosophy', books: 1, duration: '4 weeks', href: '/reading-paths/new-to-bhakti' },
   { level: 'Intermediate', title: 'Build Inner Strength', description: 'Develop resilience through spiritual wisdom and practice', books: 12, duration: '3–4 months', href: '#devotion-bhakti' },
-  { level: 'All Ages', title: 'Stories for Children', description: 'Sacred narratives that inspire young minds', books: 15, duration: 'Ongoing', href: '#family-children' },
+  { level: 'All Ages', title: 'Gita for Children', description: 'A guided 12-week journey through the Bhagavad-gita, two chapters each week', books: 1, duration: '12 weeks', href: '#gita-for-children' },
   { level: 'All Levels', title: 'Gita for Daily Life', description: 'Apply timeless teachings to modern challenges', books: 10, duration: '4–6 months', href: '#leadership-purpose' },
   { level: 'Advanced', title: 'Devotional Deep Dive', description: 'Immerse yourself in advanced bhakti practices', books: 20, duration: '6–12 months', href: '#devotion-bhakti' },
 ]
@@ -61,14 +61,23 @@ const plans: ReadingPlan[] = [
     ],
   },
   {
-    id: 'family-children', title: 'Family & Children', level: 'All Levels', duration: '2 months', bookCount: 3,
-    tagline: 'Raise the next generation with wisdom.',
-    description: 'For parents and families, bringing Vedic values into the home through stories, practices, and shared reading.',
-    goals: ['A shared family spiritual vocabulary', 'Stories and values for children', 'Personal renewal as a parent'],
+    id: 'gita-for-children', title: 'Gita for Children', level: 'All Ages', duration: '12 weeks', bookCount: 1,
+    tagline: 'Explore the Bhagavad-gita together, two chapters at a time.',
+    description: 'A family-friendly reading path through all 18 chapters, followed by three weeks to revisit and reflect on favorite chapters.',
+    goals: ['A guided introduction to all 18 chapters', 'A regular family reading habit', 'Time to revisit and discuss favorite teachings'],
     steps: [
-      { weeks: 'Weeks 1–3', book: 'Krishna Book', instruction: "Read the opening chapters together as a family; discuss Krishna's qualities." },
-      { weeks: 'Weeks 4–5', book: 'The Ramayana', instruction: "Explore Rama's example of honor and duty with your children." },
-      { weeks: 'Weeks 6–8', book: 'The Journey Home', instruction: "Parent's solo reading; let Radhanath Swami's journey inspire your own." },
+      { weeks: 'Week 1', book: 'Bhagavad-gita · Chapters 1–2', instruction: 'Read both chapters together and talk about Arjuna’s questions and Krishna’s guidance.', href: '/reading-paths/gita-for-children/week-1' },
+      { weeks: 'Week 2', book: 'Bhagavad-gita · Chapters 3–4', instruction: 'Read both chapters together; notice the themes of action and spiritual knowledge.', href: '/reading-paths/gita-for-children/week-2' },
+      { weeks: 'Week 3', book: 'Bhagavad-gita · Chapters 5–6', instruction: 'Read both chapters together and discuss practice, focus, and yoga.', href: '/reading-paths/gita-for-children/week-3' },
+      { weeks: 'Week 4', book: 'Bhagavad-gita · Chapters 7–8', instruction: 'Read both chapters together and collect questions about Krishna and remembering Him.' },
+      { weeks: 'Week 5', book: 'Bhagavad-gita · Chapters 9–10', instruction: 'Read both chapters together; share a teaching or quality that stood out.' },
+      { weeks: 'Week 6', book: 'Bhagavad-gita · Chapters 11–12', instruction: 'Read both chapters together and discuss devotion and the descriptions of Krishna.' },
+      { weeks: 'Week 7', book: 'Bhagavad-gita · Chapters 13–14', instruction: 'Read both chapters together and note ideas about the self and the material world.' },
+      { weeks: 'Week 8', book: 'Bhagavad-gita · Chapters 15–16', instruction: 'Read both chapters together and talk about choices and qualities that help us grow.' },
+      { weeks: 'Week 9', book: 'Bhagavad-gita · Chapters 17–18', instruction: 'Read both chapters together and reflect on the Gita’s closing teachings.' },
+      { weeks: 'Week 10', book: 'Review · Choose any two chapters', instruction: 'Re-read two chapters your family would like to understand better.' },
+      { weeks: 'Week 11', book: 'Review · Choose any two chapters', instruction: 'Re-read two chapters that inspired questions or discussion.' },
+      { weeks: 'Week 12', book: 'Review · Choose any two chapters', instruction: 'Choose two favorite chapters and share one takeaway from each.' },
     ],
   },
 ]
@@ -126,8 +135,8 @@ export default function ReadingPathsPage() {
                   <span className="rp-level">{path.level}</span>
                   <h3>{path.title}</h3>
                   <p className="rp-path-description">{path.description}</p>
-                  <div className="rp-stats" aria-label={`${path.books} books, ${path.duration}, ${path.level}`}>
-                    <span>📚 {path.books} books</span>
+                  <div className="rp-stats" aria-label={`${path.books} ${path.books === 1 ? 'book' : 'books'}, ${path.duration}, ${path.level}`}>
+                    <span>📚 {path.books} {path.books === 1 ? 'book' : 'books'}</span>
                     <span>⏱ {path.duration}</span>
                     <span>{path.level}</span>
                   </div>
@@ -153,7 +162,7 @@ export default function ReadingPathsPage() {
                 return (
                   <article className="rp-plan" id={plan.id} key={plan.id}>
                     <div className="rp-plan-aside">
-                      <span className="rp-level">{plan.level} · {plan.duration} · {plan.bookCount} books</span>
+                      <span className="rp-level">{plan.level} · {plan.duration} · {plan.bookCount} {plan.bookCount === 1 ? 'book' : 'books'}</span>
                       <h3>{plan.title}</h3>
                       <p className="rp-tagline">{plan.tagline}</p>
                       <p className="rp-plan-description">{plan.description}</p>
@@ -172,13 +181,18 @@ export default function ReadingPathsPage() {
                               id={`${plan.id}-step-${index}`}
                               type="checkbox"
                               checked={progress[plan.id]?.[index] ?? false}
+                              aria-label={`Mark ${step.weeks} complete`}
                               onChange={(event) => updateStep(plan.id, index, event.target.checked)}
                             />
-                            <label htmlFor={`${plan.id}-step-${index}`}>
+                            <div className="rp-step-detail">
                               <span className="rp-week">{step.weeks}</span>
-                              <span className="rp-book-title">{step.book}</span>
+                              {step.href ? (
+                                <Link className="rp-book-title rp-book-link" href={step.href}>{step.book}</Link>
+                              ) : (
+                                <span className="rp-book-title">{step.book}</span>
+                              )}
                               <span className="rp-instruction">{step.instruction}</span>
-                            </label>
+                            </div>
                           </li>
                         ))}
                       </ol>

@@ -534,7 +534,9 @@ When we clean the mirror of our hearts and realize, "I am a loving child and hel
   },
 ]
 
-const storageKey = 'bluishboy-new-to-bhakti-ssr-progress-v1'
+const storageKey = 'bluishboy-reading-path-progress-v1'
+const legacyStorageKey = 'bluishboy-new-to-bhakti-ssr-progress-v1'
+const progressPathId = 'new-to-bhakti'
 
 function renderSummary(summary: string) {
   const blocks: string[] = []
@@ -627,10 +629,25 @@ export default function NewToBhaktiPage() {
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(storageKey)
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        if (Array.isArray(parsed)) startTransition(() => setCompleted(parsed.map(Boolean).slice(0, lessons.length)))
+      const savedProgress = window.localStorage.getItem(storageKey)
+      const progress = savedProgress ? JSON.parse(savedProgress) : {}
+      let savedLessons = progress?.[progressPathId]
+
+      if (!Array.isArray(savedLessons)) {
+        const legacyProgress = window.localStorage.getItem(legacyStorageKey)
+        const parsedLegacyProgress = legacyProgress ? JSON.parse(legacyProgress) : null
+        if (Array.isArray(parsedLegacyProgress)) {
+          savedLessons = parsedLegacyProgress
+          window.localStorage.setItem(storageKey, JSON.stringify({
+            ...progress,
+            [progressPathId]: savedLessons,
+          }))
+          window.localStorage.removeItem(legacyStorageKey)
+        }
+      }
+
+      if (Array.isArray(savedLessons)) {
+        startTransition(() => setCompleted(savedLessons.map(Boolean).slice(0, lessons.length)))
       }
     } catch {
       // Keep the path usable if browser storage is unavailable or malformed.
@@ -641,7 +658,12 @@ export default function NewToBhaktiPage() {
     setCompleted((current) => {
       const next = lessons.map((_, lessonIndex) => lessonIndex === index ? isComplete : Boolean(current[lessonIndex]))
       try {
-        window.localStorage.setItem(storageKey, JSON.stringify(next))
+        const savedProgress = window.localStorage.getItem(storageKey)
+        const progress = savedProgress ? JSON.parse(savedProgress) : {}
+        window.localStorage.setItem(storageKey, JSON.stringify({
+          ...progress,
+          [progressPathId]: next,
+        }))
       } catch {
         // Completion remains available for this visit if storage is unavailable.
       }
@@ -652,7 +674,11 @@ export default function NewToBhaktiPage() {
   function resetProgress() {
     if (!window.confirm('Reset New to Bhakti progress and return to Week 1?')) return
     try {
-      window.localStorage.removeItem(storageKey)
+      const savedProgress = window.localStorage.getItem(storageKey)
+      const progress = savedProgress ? JSON.parse(savedProgress) : {}
+      delete progress[progressPathId]
+      window.localStorage.setItem(storageKey, JSON.stringify(progress))
+      window.localStorage.removeItem(legacyStorageKey)
     } catch {
       // Reset in-memory progress even when browser storage is unavailable.
     }
@@ -681,8 +707,11 @@ export default function NewToBhaktiPage() {
             <h1>New to Bhakti</h1>
             <p className="nbp-lead">Four weekly reading drafts from <em>{bookTitle}</em>. Each lesson is for editorial review and has not been published.</p>
             <div className="nbp-progress-row">
-              <div className="nbp-progress-summary" aria-live="polite">
-                <span>{completeCount} of {lessons.length} weeks complete</span>
+              <div className="nbp-progress-summary">
+                <div className="rp-progress-label">
+                  <strong>Reading progress</strong>
+                  <span aria-live="polite">{completeCount} of {lessons.length} complete</span>
+                </div>
                 <progress max={lessons.length} value={completeCount} aria-label="New to Bhakti progress" />
               </div>
               <button className="nbp-reset" type="button" onClick={resetProgress} disabled={completeCount === 0 && activeLesson === 0}>
@@ -693,30 +722,37 @@ export default function NewToBhaktiPage() {
         </section>
 
         <section className="rp-section nbp-course" aria-label="Guided course">
-          <div className="rp-container nbp-course-layout">
-            <nav className="nbp-topic-nav" aria-label="Course topics">
-              <p className="rp-kicker">Your learning path</p>
-              <ol>
+          <div className="rp-container">
+            <div className="rp-plan nbp-course-layout">
+              <nav className="rp-plan-aside nbp-topic-nav" aria-label="Course topics">
+                <span className="rp-level">Beginner · {lessons.length} weeks · 1 book</span>
+                <h3>Weekly lessons</h3>
+                <p className="rp-plan-description">Check off each week as you complete its reading; your progress stays on this device.</p>
+                <ol className="rp-timeline nbp-topic-list">
                 {lessons.map((item, index) => (
-                  <li key={item.week}>
+                  <li className="rp-step" key={item.week}>
+                    <input
+                      id={`new-to-bhakti-week-${item.week}`}
+                      type="checkbox"
+                      checked={Boolean(completed[index])}
+                      aria-label={`Mark Week ${item.week} complete`}
+                      onChange={(event) => setLessonComplete(index, event.target.checked)}
+                    />
                     <button
-                      className={`nbp-topic${activeLesson === index ? ' is-active' : ''}`}
+                      className={`nbp-topic-button${activeLesson === index ? ' is-active' : ''}`}
                       type="button"
                       aria-current={activeLesson === index ? 'step' : undefined}
                       onClick={() => setActiveLesson(index)}
                     >
-                      <span className="nbp-topic-index">{completed[index] ? '✓' : String(item.week).padStart(2, '0')}</span>
-                      <span>
-                        <span className="nbp-topic-weeks">Week {item.week}</span>
-                        <span className="nbp-topic-title">{item.suggestedTitle}</span>
-                      </span>
+                      <span className="rp-week">Week {item.week}</span>
+                      <span className="rp-book-title">{item.suggestedTitle}</span>
                     </button>
                   </li>
                 ))}
-              </ol>
-            </nav>
+                </ol>
+              </nav>
 
-            <article className="nbp-lesson" aria-live="polite">
+            <article className="rp-plan-content nbp-lesson" aria-live="polite">
               <div className="nbp-draft-banner" role="note">Editorial draft · Not published · Requires approval</div>
               <p className="rp-kicker">Week {lesson.week} of {lessons.length}</p>
               <h2>{lesson.suggestedTitle}</h2>
@@ -795,15 +831,6 @@ export default function NewToBhaktiPage() {
                 <ul>{lesson.editorialWarnings.map((warning) => <li key={warning}>{warning}</li>)}</ul>
               </section>
 
-              <label className="nbp-complete">
-                <input
-                  type="checkbox"
-                  checked={Boolean(completed[activeLesson])}
-                  onChange={(event) => setLessonComplete(activeLesson, event.target.checked)}
-                />
-                <span>Mark this topic complete</span>
-              </label>
-
               <div className="nbp-navigation">
                 <button
                   className="rp-button rp-button-secondary"
@@ -828,6 +855,7 @@ export default function NewToBhaktiPage() {
                 )}
               </div>
             </article>
+            </div>
           </div>
         </section>
       </main>

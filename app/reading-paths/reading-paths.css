@@ -320,11 +320,13 @@
 
 .rp-step:last-child { padding-bottom: 0; }
 .rp-step input { width: 18px; height: 18px; margin: .18rem 0 0; accent-color: var(--rp-teal); cursor: pointer; }
-.rp-step label { min-width: 0; cursor: pointer; }
+.rp-step-detail { min-width: 0; }
 .rp-week { display: block; color: var(--rp-teal); font-size: .71rem; font-weight: 700; text-transform: uppercase; }
 .rp-book-title { display: block; font-family: var(--font-serif, 'Playfair Display', Georgia, serif); font-size: 1.03rem; font-weight: 700; }
 .rp-instruction { display: block; color: var(--rp-muted); font-size: .84rem; }
-.rp-step input:checked + label .rp-book-title { color: var(--rp-muted); text-decoration: line-through; }
+.reading-paths a.rp-book-link { color: var(--rp-text); text-decoration: none; }
+.reading-paths a.rp-book-link:hover { color: var(--rp-primary); text-decoration: underline; }
+.rp-step input:checked + .rp-step-detail .rp-book-title { color: var(--rp-muted); text-decoration: line-through; }
 .rp-plan-action { padding-top: 1.05rem; border-top: 1px solid var(--rp-border); }
 
 .rp-howto {
@@ -407,19 +409,15 @@
 }
 
 .nbp-progress-summary {
-  display: flex;
-  max-width: 560px;
-  align-items: center;
-  gap: 1rem;
+  min-width: 0;
+  flex: 1;
   margin-top: 1.4rem;
-  color: var(--rp-muted);
-  font-size: .82rem;
 }
 
 .nbp-progress-row {
   display: flex;
-  max-width: 700px;
-  align-items: center;
+  max-width: 760px;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
 }
@@ -440,8 +438,11 @@
 .nbp-reset:disabled { cursor: not-allowed; opacity: .5; }
 
 .nbp-progress-summary progress {
-  width: min(260px, 52vw);
+  display: block;
+  width: 100%;
   height: 7px;
+  margin-top: .45rem;
+  overflow: hidden;
   border: 0;
   border-radius: 10px;
   background: var(--rp-border);
@@ -455,62 +456,43 @@
 .nbp-course { padding-top: 1rem; }
 
 .nbp-course-layout {
-  display: grid;
-  grid-template-columns: minmax(230px, .7fr) minmax(0, 1.7fr);
   align-items: start;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
 }
 
 .nbp-topic-nav {
-  position: sticky;
-  top: 1.25rem;
+  min-width: 0;
 }
 
-.nbp-topic-nav > .rp-kicker { margin-bottom: .8rem; }
-.nbp-topic-nav ol { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.nbp-topic-nav > h3 {
+  margin: .65rem 0 .45rem;
+  color: var(--rp-primary);
+  font-family: var(--font-display), Rozha One, Georgia, serif;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
 
-.nbp-topic {
-  display: grid;
+.nbp-topic-list { margin-top: 1.15rem; }
+
+.nbp-topic-button {
+  display: block;
   width: 100%;
-  grid-template-columns: 34px minmax(0, 1fr);
-  align-items: start;
-  gap: .75rem;
-  padding: .75rem;
-  border: 1px solid transparent;
-  border-radius: .5rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
   background: transparent;
   color: var(--rp-text);
   text-align: left;
   cursor: pointer;
 }
 
-.nbp-topic:hover { background: var(--rp-soft); }
-.nbp-topic.is-active { border-color: var(--rp-border); background: var(--rp-surface); box-shadow: 0 1px 3px rgb(23 32 51 / 7%); }
-
-.nbp-topic-index {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  border: 1px solid var(--rp-border);
-  border-radius: 50%;
-  color: var(--rp-teal);
-  font-size: .75rem;
-  font-weight: 700;
-}
-
-.nbp-topic.is-active .nbp-topic-index { border-color: var(--rp-teal); background: var(--rp-soft); }
-.nbp-topic-weeks, .nbp-topic-title { display: block; }
-.nbp-topic-weeks { margin-bottom: .15rem; color: var(--rp-teal); font-size: .68rem; font-weight: 700; text-transform: uppercase; }
-.nbp-topic-title { font-family: var(--font-serif, 'Playfair Display', Georgia, serif); font-size: .98rem; font-weight: 700; line-height: 1.35; }
+.nbp-topic-button:hover .rp-book-title { color: var(--rp-primary); }
+.nbp-topic-button.is-active .rp-book-title { color: var(--rp-primary); }
+.rp-step input:checked + .nbp-topic-button .rp-book-title { color: var(--rp-muted); text-decoration: line-through; }
 
 .nbp-lesson {
   min-width: 0;
-  padding: clamp(1.25rem, 3vw, 2.25rem);
-  border: 1px solid var(--rp-border);
-  border-radius: .5rem;
-  background: var(--rp-surface);
-  box-shadow: 0 1px 3px rgb(23 32 51 / 7%);
+  padding: 1.45rem 1.6rem 1.6rem;
   scroll-margin-top: 1rem;
 }
 
@@ -598,6 +580,128 @@
 .nbp-value-list li { padding: .25rem .6rem; border-radius: 999px; background: var(--rp-soft); color: var(--rp-teal); font-size: .8rem; font-weight: 600; }
 .nbp-source a { overflow-wrap: anywhere; }
 
+.gita-week-page h1 {
+  margin: .4rem 0 .45rem;
+  color: var(--rp-text);
+  font-family: var(--font-display), Rozha One, Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+
+.gita-lesson-subtitle {
+  margin: 0 0 1.6rem;
+  color: var(--rp-muted);
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  font-weight: 600;
+}
+
+.gita-lesson-overview,
+.gita-lesson-section {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--rp-border);
+}
+
+.gita-lesson h2 {
+  margin: 0 0 .85rem;
+  color: var(--rp-text);
+  font-family: var(--font-display), Rozha One, Georgia, serif;
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  line-height: 1.2;
+}
+
+.gita-lesson h3 {
+  margin: 1.5rem 0 .6rem;
+  color: var(--rp-text);
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-size: 1.22rem;
+  line-height: 1.35;
+}
+
+.gita-lesson h4 {
+  margin: 1rem 0 .45rem;
+  color: var(--rp-text);
+  font-size: 1rem;
+}
+
+.gita-lesson p,
+.gita-lesson li {
+  color: var(--rp-muted);
+}
+
+.gita-lesson ul,
+.gita-lesson ol {
+  padding-left: 1.35rem;
+}
+
+.gita-lesson li + li { margin-top: .35rem; }
+.gita-lesson li > ul { margin-block: .35rem .65rem; }
+.gita-lesson blockquote {
+  margin: .75rem 0 1rem;
+  padding: .8rem 1rem;
+  border-left: 3px solid var(--rp-teal);
+  background: var(--rp-soft);
+}
+.gita-lesson blockquote p { margin: 0 0 .7rem; }
+.gita-lesson blockquote p:last-child { margin-bottom: 0; }
+
+.gita-lesson-overview {
+  margin-bottom: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--rp-border);
+  border-radius: .5rem;
+  background: var(--rp-surface);
+}
+.gita-lesson-overview h2 { font-size: 1.4rem; }
+.gita-lesson-overview ul { margin-bottom: 1rem; }
+
+.gita-lesson-table-wrap {
+  max-width: 100%;
+  margin-block: .9rem 1.25rem;
+  overflow-x: auto;
+}
+.gita-lesson table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--rp-muted);
+  font-size: .92rem;
+}
+.gita-lesson th,
+.gita-lesson td {
+  min-width: 9rem;
+  padding: .65rem .75rem;
+  border: 1px solid var(--rp-border);
+  text-align: left;
+  vertical-align: top;
+}
+.gita-lesson th { background: var(--rp-soft); color: var(--rp-text); }
+.gita-lesson tbody tr:nth-child(even) { background: rgb(255 255 255 / 18%); }
+
+.gita-visual-cue {
+  margin-block: 1rem;
+  padding: .9rem 1rem;
+  border: 1px dashed var(--rp-teal);
+  border-radius: .375rem;
+  background: rgb(255 255 255 / 18%);
+}
+.gita-visual-cue h4 { margin-top: 0; }
+.gita-visual-cue ul,
+.gita-visual-cue p:last-child { margin-bottom: 0; }
+
+.gita-verse {
+  margin-block: .8rem 1rem;
+  padding: .9rem 1rem;
+  border: 1px solid var(--rp-border);
+  border-radius: .375rem;
+  background: rgb(255 255 255 / 18%);
+}
+.gita-verse-reference { margin: 0 0 .35rem; color: var(--rp-teal) !important; font-size: .8rem; font-weight: 700; }
+.gita-sanskrit { color: var(--rp-text) !important; font-family: var(--font-serif, 'Playfair Display', Georgia, serif); font-size: 1.05rem; line-height: 1.8; }
+.gita-verse p:last-child { margin-bottom: 0; }
+.gita-quiz > li { margin-bottom: .8rem; }
+.gita-quiz > li > ul { list-style: none; }
+.gita-lesson-footer { padding-top: 1.25rem; border-top: 1px solid var(--rp-border); }
+
 .nbp-warning {
   margin-top: .5rem;
   padding: 1rem 1.1rem;
@@ -682,9 +786,6 @@
   .nbp-progress-summary progress { width: 100%; }
   .nbp-reset { flex: 0 0 auto; }
   .nbp-topic-nav { position: static; }
-  .nbp-topic-nav ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .nbp-topic { height: 100%; grid-template-columns: 28px minmax(0, 1fr); gap: .5rem; padding: .6rem; }
-  .nbp-topic-index { width: 26px; height: 26px; }
   .nbp-navigation .rp-button { flex: 1; }
 }
 
