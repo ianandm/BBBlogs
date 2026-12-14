@@ -119,7 +119,7 @@ export default async function Home() {
                 <div className="flex flex-col justify-between">
                   {featuredBlog.category && (
                     <Link
-                      href={`/category/${featuredBlog.category.slug}`}
+                      href="/"
                       className="mb-3 w-fit text-sm font-semibold uppercase tracking-[0.08em]"
                     >
                       {featuredBlog.category.name}
@@ -172,7 +172,7 @@ export default async function Home() {
                     </Link>
                     {blog.category && (
                       <Link
-                        href={`/category/${blog.category.slug}`}
+                        href="/"
                         className="mb-2 w-fit text-xs font-semibold uppercase tracking-[0.08em]"
                       >
                         {blog.category.name}

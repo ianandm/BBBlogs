@@ -197,7 +197,7 @@ export default function ReadingPathsPage() {
                         ))}
                       </ol>
                       <div className="rp-plan-action">
-                        <Link className="rp-button" href="/books">Start This Path <span aria-hidden="true">→</span></Link>
+                        <Link className="rp-button" href={`#${plan.id}`}>Back to this path <span aria-hidden="true">↑</span></Link>
                       </div>
                     </div>
                   </article>

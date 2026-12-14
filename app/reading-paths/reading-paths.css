@@ -696,7 +696,12 @@
   background: rgb(255 255 255 / 18%);
 }
 .gita-verse-reference { margin: 0 0 .35rem; color: var(--rp-teal) !important; font-size: .8rem; font-weight: 700; }
-.gita-sanskrit { color: var(--rp-text) !important; font-family: var(--font-serif, 'Playfair Display', Georgia, serif); font-size: 1.05rem; line-height: 1.8; }
+.gita-sanskrit {
+  color: var(--rp-text) !important;
+  font-family: var(--font-sanskrit-latin), var(--font-sanskrit-devanagari), serif;
+  font-size: 1.15rem;
+  line-height: 2;
+}
 .gita-verse p:last-child { margin-bottom: 0; }
 .gita-quiz > li { margin-bottom: .8rem; }
 .gita-quiz > li > ul { list-style: none; }
