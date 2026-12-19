@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function KrishnaDhenukasuraPage() {
   return (
     <div className="min-h-screen flex flex-col">
-      <SiteHeader active="story" />
+      <SiteHeader active="story" activeStory="talavana" />
       <main className="flex-1">
         <KrishnaDhenukasuraStory />
       </main>

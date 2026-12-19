@@ -206,6 +206,84 @@ a:hover {
   font-weight: 700;
 }
 
+.bb-nav-dropdown {
+  position: relative;
+}
+
+.bb-nav-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+.bb-nav-trigger:not(.is-active):not(:hover) {
+  background: none;
+}
+
+.bb-caret {
+  transition: transform 180ms ease;
+}
+.bb-caret.is-open {
+  transform: rotate(180deg);
+}
+
+.bb-submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 120;
+  min-width: 220px;
+  padding: 6px;
+  margin-top: 8px;
+  border-radius: 14px;
+  background: rgba(14, 28, 36, 0.96);
+  border: 1px solid rgba(213, 169, 78, 0.38);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+/* Invisible hover bridge between trigger and panel so cursor doesn't drop menu */
+.bb-submenu::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+}
+
+.bb-submenu-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text-light);
+  transition: background 160ms ease, color 160ms ease;
+}
+.bb-submenu-item:hover {
+  background: rgba(213, 169, 78, 0.16);
+  color: #fff8e7;
+}
+.bb-submenu-item.is-active {
+  background: rgba(213, 169, 78, 0.22);
+  border: 1px solid rgba(213, 169, 78, 0.36);
+}
+.bb-submenu-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+  line-height: 1.2;
+}
+.bb-submenu-sub {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  line-height: 1.2;
+}
+
 .header-brand {
   color: #7cc4ff !important;
   text-decoration: none;
@@ -403,7 +481,7 @@ button:disabled,
   }
   .bb-nav {
     width: 100%;
-    overflow-x: auto;
+    flex-wrap: wrap;
     justify-content: flex-start;
   }
 }
