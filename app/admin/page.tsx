@@ -85,7 +85,7 @@ export default function AdminDashboard() {
   return (
     <div className="min-h-screen bg-[var(--color-bg)]">
       {/* Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-40">
+      <header className="bg-[var(--bg-surface)] border-b border-[var(--rule)] shadow-sm sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
           <div>
             <h1 className="header-brand text-2xl font-bold text-[var(--color-brand)]">bluish boy</h1>
@@ -166,7 +166,7 @@ export default function AdminDashboard() {
               </div>
             ) : (
               recentBlogs.map((blog) => (
-                <div key={blog.id} className="p-6 hover:bg-gray-50 transition">
+                <div key={blog.id} className="p-6 hover:bg-[var(--bg-elevated)] transition">
                   <div className="flex justify-between items-start">
                     <div className="flex-1">
                       <Link

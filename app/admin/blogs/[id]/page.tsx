@@ -131,7 +131,7 @@ export default async function AdminBlogPage({
         )}
 
         <div
-          className="rich-content prose prose-lg max-w-none bg-white rounded-lg p-6 md:p-10"
+          className="rich-content prose prose-lg max-w-none parchment-panel p-6 md:p-10 text-[#221810]"
           dangerouslySetInnerHTML={{ __html: currentBlog.content }}
         />
       </article>

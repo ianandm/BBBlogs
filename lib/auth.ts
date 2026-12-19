@@ -40,7 +40,7 @@ export const authOptions: NextAuthOptions = {
             name: user.name,
             role: user.role,
           }
-        } catch (error) {
+        } catch {
           throw new Error('Authentication failed')
         }
       },

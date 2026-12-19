@@ -3,7 +3,6 @@
 import { useState, FormEvent } from 'react'
 import { signIn } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
 
 export default function LoginPage() {
   const [email, setEmail] = useState('')
@@ -29,7 +28,7 @@ export default function LoginPage() {
       } else if (result?.ok) {
         router.push('/admin')
       }
-    } catch (err) {
+    } catch {
       setError('An error occurred. Please try again.')
     } finally {
       setIsLoading(false)
@@ -62,7 +61,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@bluishboy.com"
-                className="w-full px-4 py-2 rounded-lg border border-[var(--color-border)] bg-white text-[var(--color-text)] placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+                className="w-full px-4 py-2 rounded-lg border border-[var(--color-border)] bg-[#fffaf0] text-[#221810] placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--gold)]"
                 required
               />
             </div>
@@ -77,7 +76,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-4 py-2 rounded-lg border border-[var(--color-border)] bg-white text-[var(--color-text)] placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+                className="w-full px-4 py-2 rounded-lg border border-[var(--color-border)] bg-[#fffaf0] text-[#221810] placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[var(--gold)]"
                 required
               />
             </div>

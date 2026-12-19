@@ -2,6 +2,8 @@
 
 import Link from 'next/link'
 import { startTransition, useEffect, useState } from 'react'
+import { SiteFooter } from '@/app/components/SiteFooter'
+import { SiteHeader } from '@/app/components/SiteHeader'
 
 type ReadingPlan = {
   id: string
@@ -16,11 +18,50 @@ type ReadingPlan = {
 }
 
 const starterPaths = [
-  { level: 'Beginner', title: 'New to Bhakti', description: 'A four-week introduction to devotional practice and philosophy', books: 1, duration: '4 weeks', href: '/reading-paths/new-to-bhakti' },
-  { level: 'Intermediate', title: 'Build Inner Strength', description: 'Develop resilience through spiritual wisdom and practice', books: 12, duration: '3–4 months', href: '#devotion-bhakti' },
-  { level: 'All Ages', title: 'Gita for Children', description: 'A guided 12-week journey through the Bhagavad-gita, two chapters each week', books: 1, duration: '12 weeks', href: '#gita-for-children' },
-  { level: 'All Levels', title: 'Gita for Daily Life', description: 'Apply timeless teachings to modern challenges', books: 10, duration: '4–6 months', href: '#leadership-purpose' },
-  { level: 'Advanced', title: 'Devotional Deep Dive', description: 'Immerse yourself in advanced bhakti practices', books: 20, duration: '6–12 months', href: '#devotion-bhakti' },
+  {
+    level: 'Illustrated Story',
+    title: 'Krishna & Dhenukasura',
+    description: 'An interactive pictorial tale of Talavana with 7 Pahari-style paintings, picture clues, narration, and quiz.',
+    meta: '7 scenes · Interactive',
+    href: '/reading-paths/krishna-dhenukasura',
+    featured: true,
+    image: '/stories/krishna-dhenukasura/cover.jpg',
+  },
+  {
+    level: 'Beginner',
+    title: 'New to Bhakti',
+    description: 'A four-week introduction to devotional practice and philosophy.',
+    meta: '1 book · 4 weeks',
+    href: '/reading-paths/new-to-bhakti',
+  },
+  {
+    level: 'All Ages',
+    title: 'Gita for Children',
+    description: 'A guided 12-week journey through the Bhagavad-gita, two chapters each week.',
+    meta: '1 book · 12 weeks',
+    href: '#gita-for-children',
+  },
+  {
+    level: 'Intermediate',
+    title: 'Build Inner Strength',
+    description: 'Develop resilience through spiritual wisdom and daily devotional practice.',
+    meta: '12 books · 3–4 months',
+    href: '#devotion-bhakti',
+  },
+  {
+    level: 'All Levels',
+    title: 'Gita for Daily Life',
+    description: 'Apply timeless teachings to modern decisions and purpose.',
+    meta: '10 books · 4–6 months',
+    href: '#leadership-purpose',
+  },
+  {
+    level: 'Advanced',
+    title: 'Devotional Deep Dive',
+    description: 'Immerse yourself deeply in classic bhakti texts and practice.',
+    meta: '20 books · 6–12 months',
+    href: '#devotion-bhakti',
+  },
 ]
 
 const plans: ReadingPlan[] = [
@@ -113,36 +154,58 @@ export default function ReadingPathsPage() {
   }
 
   return (
-    <div className="reading-paths">
-      <div className="rp-announcement">
-        <div className="rp-announcement-inner">
-          <span className="rp-home-spacer" aria-hidden="true" />
-          <span>Your Journey Back to Krishna Begins Here</span>
-          <Link href="/" className="rp-home-link">← Home</Link>
-        </div>
-      </div>
-      <main>
+    <div className="min-h-screen flex flex-col reading-paths">
+      <SiteHeader active="reading-paths" />
+
+      <main className="flex-1">
         <section className="rp-section" aria-labelledby="choose-path-title">
           <div className="rp-container">
             <div className="rp-section-heading">
               <span className="rp-kicker">Find your beginning</span>
-              <h2 id="choose-path-title">Choose Your Path</h2>
-              <p>Take the route that meets you where you are. You can move at your own pace, one meaningful reading at a time.</p>
+              <h1 id="choose-path-title">Choose Your Path</h1>
+              <p>Take the route that meets you where you are — from illustrated stories for families to guided journeys through foundational scripture.</p>
             </div>
+
             <div className="rp-path-grid">
               {starterPaths.map((path) => (
-                <article className="rp-path-card" key={path.title}>
-                  <span className="rp-level">{path.level}</span>
-                  <h3>{path.title}</h3>
-                  <p className="rp-path-description">{path.description}</p>
-                  <div className="rp-stats" aria-label={`${path.books} ${path.books === 1 ? 'book' : 'books'}, ${path.duration}, ${path.level}`}>
-                    <span>📚 {path.books} {path.books === 1 ? 'book' : 'books'}</span>
-                    <span>⏱ {path.duration}</span>
-                    <span>{path.level}</span>
-                  </div>
-                  <Link className="rp-button" href={path.href}>
-                    Start Path <span aria-hidden="true">→</span>
-                  </Link>
+                <article
+                  className={`rp-path-card${path.featured ? ' rp-path-card-featured' : ''}`}
+                  key={path.title}
+                >
+                  {path.featured && path.image ? (
+                    <>
+                      <Link href={path.href} className="rp-card-thumb">
+                        <img src={path.image} alt={path.title} />
+                      </Link>
+                      <div className="rp-card-featured-body">
+                        <span className="rp-level">{path.level}</span>
+                        <h3>{path.title}</h3>
+                        <p className="rp-path-description">{path.description}</p>
+                        <div className="rp-stats">
+                          <span>{path.meta}</span>
+                          <span>·</span>
+                          <span>{path.level}</span>
+                        </div>
+                        <Link className="rp-button" href={path.href}>
+                          Open Story <span aria-hidden="true">→</span>
+                        </Link>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <span className="rp-level">{path.level}</span>
+                      <h3>{path.title}</h3>
+                      <p className="rp-path-description">{path.description}</p>
+                      <div className="rp-stats">
+                        <span>{path.meta}</span>
+                        <span>·</span>
+                        <span>{path.level}</span>
+                      </div>
+                      <Link className="rp-button" href={path.href}>
+                        Start Path <span aria-hidden="true">→</span>
+                      </Link>
+                    </>
+                  )}
                 </article>
               ))}
             </div>
@@ -217,13 +280,7 @@ export default function ReadingPathsPage() {
         </section>
       </main>
 
-      <footer className="rp-footer">
-        <div className="rp-container">
-          <p>© 2026 Bluish Boy. All rights reserved.</p>
-          <p>Wisdom for the journey.</p>
-        </div>
-      </footer>
-
+      <SiteFooter />
     </div>
   )
 }
